@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Switch "no-js" to "js" before first paint, so the reveal classes in
+       style.css only hide content when JavaScript is running. -->
+  <script>
+    document.documentElement.className = 'js';
+  </script>
+
+  <title>Portfolio</title>
+  <meta name="description" content="Personal portfolio website.">
+  <meta name="theme-color" content="#01051A">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Portfolio">
+  <meta property="og:description" content="Personal portfolio website.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/profile.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <!-- Brand text (the owner's name) is filled from projects.json in Phase 5 -->
+      <a class="site-brand" id="site-brand" href="#home"></a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open menu"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#home" style="--i: 0">Home</a></li>
+          <li><a class="site-nav__link" href="#about" style="--i: 1">About</a></li>
+          <li><a class="site-nav__link" href="#skills" style="--i: 2">Skills</a></li>
+          <li><a class="site-nav__link" href="#projects" style="--i: 3">Projects</a></li>
+          <li>
+            <a class="site-nav__link site-nav__link--cta" href="#contact" style="--i: 4">Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="hero section" id="home" aria-label="Introduction">
+      <div class="container hero__grid" id="hero">
+        <div class="hero__text">
+          <p class="hero__badge hero__item" style="--d: 0">Hello, I'm</p>
+          <h1 class="hero__name hero__item" id="hero-name" style="--d: 1"></h1>
+          <p class="hero__role hero__item" id="hero-role" style="--d: 2"></p>
+          <p class="hero__intro hero__item" id="hero-intro" style="--d: 3"></p>
+          <div class="hero__actions hero__item" style="--d: 4">
+            <a class="btn btn--primary" href="#projects">View My Projects</a>
+            <a class="btn btn--ghost" href="#contact">Contact Me</a>
+          </div>
+          <div class="hero__socials" id="hero-socials"></div>
+          <noscript>
+            <p class="notice">This page loads its content with JavaScript. Turn JavaScript on to see the portfolio.</p>
+          </noscript>
+        </div>
+        <div class="hero__media" id="hero-image"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="about" aria-labelledby="about-heading">
+      <div class="container" id="about-content">
+        <h2 id="about-heading">About</h2>
+        <div class="about__grid" id="about-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container" id="skills-content">
+        <h2 id="skills-heading">Skills</h2>
+        <div class="skills__groups" id="skills-groups"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="projects" aria-labelledby="projects-heading">
+      <div class="container" id="projects-content">
+        <h2 id="projects-heading">Projects</h2>
+        <div class="projects__filters" id="project-filters" role="group" aria-label="Filter projects" hidden></div>
+        <ul class="projects__grid" id="projects-grid" aria-busy="true"></ul>
+        <div class="projects__status" id="projects-status" role="status" hidden></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container" id="contact-content">
+        <h2 id="contact-heading">Contact</h2>
+        <div class="contact__grid">
+          <div class="contact__intro">
+            <p class="contact__invite">
+              Have a project, a collaboration, or an opportunity in mind? Send a message and let's talk.
+            </p>
+            <p>
+              <a class="contact__email" id="contact-email" href="#contact" hidden></a>
+            </p>
+            <div class="contact__socials" id="contact-socials" hidden></div>
+          </div>
+
+          <form class="contact__form" id="contact-form" novalidate hidden>
+            <div class="field">
+              <label class="field__label" for="contact-name">Name</label>
+              <input class="field__input" id="contact-name" name="name" type="text"
+                     autocomplete="name" maxlength="120" required>
+              <p class="field__error" id="contact-name-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-email-input">Email</label>
+              <input class="field__input" id="contact-email-input" name="email" type="email"
+                     autocomplete="email" maxlength="254" required>
+              <p class="field__error" id="contact-email-input-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-message">Message</label>
+              <textarea class="field__input" id="contact-message" name="message"
+                        rows="5" maxlength="2000" required></textarea>
+              <p class="field__error" id="contact-message-error" hidden></p>
+            </div>
+
+            <button class="btn btn--primary" type="submit">Open email draft</button>
+            <p class="contact__note" id="contact-note" role="status" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <p class="footer__name" id="footer-name" hidden></p>
+        <p class="footer__desc" id="footer-desc" hidden></p>
+        <div class="footer__socials" id="footer-socials" hidden></div>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer">
+        <ul class="footer__links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <p class="footer__copy" id="footer-copy" hidden></p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+    </svg>
+  </button>
+
+</body>
+</html>

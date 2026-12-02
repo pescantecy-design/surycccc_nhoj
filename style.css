@@ -1,0 +1,1571 @@
+/* ==========================================================================
+   style.css
+   Phase 2: Design System and Base Styles
+   Mobile-first (base = 320px). Every color comes from a token in :root.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  /* Blue palette */
+  --blue-100: #C9DCFE;
+  --blue-200: #B2CCFD;
+  --blue-300: #8DB2FA;
+  --blue-400: #6091F4;
+  --blue-500: #2563EB;
+  --blue-600: #1B4CB8;
+  --blue-700: #0F327F;
+  --blue-800: #051847;
+  --blue-900: #01051A;
+
+  /* Text */
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+
+  /* Borders: blue-300 at low opacity */
+  --border-subtle: rgba(141, 178, 250, 0.15);
+  --border-strong: rgba(141, 178, 250, 0.35);
+
+  /* Surfaces */
+  --bg-main: var(--blue-900);
+  --bg-secondary: var(--blue-800);
+
+  /* Focus */
+  --focus-ring: var(--blue-300);
+
+  /* Header and navigation (Phase 4) */
+  --header-height: clamp(3.75rem, 3.5rem + 0.5vw, 4.25rem);
+  --header-bg: rgba(1, 5, 26, 0.72);
+
+  /* Form errors (Phase 8) */
+  --error: #FCA5A5;
+
+  /* Background grid (Phase 9) */
+  --grid-line: color-mix(in srgb, var(--blue-300) 7%, transparent);
+
+  /* Fluid type (scales from 320px to 1440px) */
+  --font-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --font-small: clamp(0.875rem, 0.85rem + 0.15vw, 0.95rem);
+  --font-h3: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --font-h2: clamp(1.75rem, 1.4rem + 2vw, 2.75rem);
+  --font-h1: clamp(2.25rem, 1.6rem + 3.5vw, 4.5rem);
+
+  /* Fluid spacing */
+  --space-xs: clamp(0.25rem, 0.2rem + 0.25vw, 0.375rem);
+  --space-sm: clamp(0.5rem, 0.4rem + 0.5vw, 0.75rem);
+  --space-md: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+  --space-lg: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+  --space-section: clamp(3rem, 2rem + 5vw, 7rem);
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+
+  /* Layout and shape */
+  --container: 1140px;
+  --radius: 14px;
+  --radius-sm: 8px;
+
+  /* Font stack */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-duration: 0.7s;
+  --reveal-distance: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base reset and typography
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-body);
+  line-height: 1.6;
+  color: var(--text-main);
+  background-color: var(--bg-main);
+  -webkit-font-smoothing: antialiased;
+  /* Safety net against horizontal scroll. "clip" keeps position: sticky working. */
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--font-h1); }
+h2 { font-size: var(--font-h2); }
+h3 { font-size: var(--font-h3); }
+
+/* Keeps section headings clear of the sticky header when jumping to an anchor */
+:is(h1, h2, h3) {
+  scroll-margin-top: calc(var(--header-height) + var(--space-md));
+}
+
+/* A nav jump scrolls to the section, so the section's own padding must not hide the heading
+   behind the sticky header. This puts the heading --space-sm below the header at every width. */
+main > section[id]:not(#home) {
+  scroll-margin-top: calc(var(--header-height) - var(--space-section) + var(--space-sm));
+}
+
+p {
+  margin: 0 0 var(--space-sm);
+  color: var(--text-muted);
+}
+
+a {
+  color: var(--blue-300);
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Focus ring for every interactive element
+   -------------------------------------------------------------------------- */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Layout helpers
+   -------------------------------------------------------------------------- */
+.container {
+  width: min(calc(100% - (var(--gutter) * 2)), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.section--alt {
+  background-color: var(--bg-secondary);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Reveal classes
+   Hidden only when JavaScript has added the "js" class to <html>, so content
+   stays visible if JavaScript fails. Phase 3 adds that class in the <head>.
+   -------------------------------------------------------------------------- */
+.js .reveal-up,
+.js .reveal-down,
+.js .reveal-left,
+.js .reveal-right,
+.js .reveal-scale,
+.js .reveal-fade {
+  opacity: 0;
+}
+
+.js .reveal-up {
+  transform: translate3d(0, var(--reveal-distance), 0);
+}
+
+.js .reveal-down {
+  transform: translate3d(0, calc(var(--reveal-distance) * -1), 0);
+}
+
+.js .reveal-left {
+  transform: translate3d(calc(var(--reveal-distance) * -1), 0, 0);
+}
+
+.js .reveal-right {
+  transform: translate3d(var(--reveal-distance), 0, 0);
+}
+
+.js .reveal-scale {
+  transform: scale(0.92);
+}
+
+.js .reveal-fade {
+  transform: none;
+}
+
+/* Shown state: plays the entrance once, when setupScrollReveal marks the element visible.
+   An animation (not a transition) keeps hover transforms and transitions free to work. */
+.js .reveal-up.is-visible {
+  animation: reveal-from-below var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms) both;
+}
+
+.js .reveal-down.is-visible {
+  animation: reveal-from-above var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms) both;
+}
+
+.js .reveal-left.is-visible {
+  animation: reveal-from-left var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms) both;
+}
+
+.js .reveal-right.is-visible {
+  animation: reveal-from-right var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms) both;
+}
+
+.js .reveal-scale.is-visible {
+  animation: reveal-scale-in var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms) both;
+}
+
+.js .reveal-fade.is-visible {
+  animation: reveal-fade-in var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms) both;
+}
+
+/* --------------------------------------------------------------------------
+   6. Reduced motion
+   Disables transforms, loops, and parallax. Content stays fully visible.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal-up,
+  .js .reveal-down,
+  .js .reveal-left,
+  .js .reveal-right,
+  .js .reveal-scale,
+  .js .reveal-fade,
+  .js .reveal-up.is-visible,
+  .js .reveal-down.is-visible,
+  .js .reveal-left.is-visible,
+  .js .reveal-right.is-visible,
+  .js .reveal-scale.is-visible,
+  .js .reveal-fade.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  [data-parallax] {
+    transform: none !important;
+  }
+
+  /* Loops and looping decoration stop completely */
+  .hero::before,
+  .hero__photo,
+  .skeleton::after {
+    animation: none !important;
+  }
+
+  /* Hover, tap, and slide-in transforms are removed. Colors and borders still respond. */
+  .project-card:hover,
+  .project-card:active,
+  .project-card.is-out,
+  .project-card:hover .photo__img,
+  .back-to-top,
+  .js .site-nav,
+  .js .site-nav__link {
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Skip link (Phase 3)
+   Hidden until it receives keyboard focus, then shown at the top of the page.
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: fixed;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 1000;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-sm);
+  background-color: var(--blue-300);
+  color: var(--blue-900);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   8. Header and navigation (Phase 4)
+   Mobile-first. Without JavaScript, the links show as a stacked list under the
+   brand. With JavaScript (.js), the menu is hidden behind the hamburger button.
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+
+/* Subtle blur and tint once the page has scrolled */
+.site-header.is-scrolled {
+  background-color: var(--header-bg);
+  border-bottom-color: var(--border-subtle);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--header-height);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--font-h3);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-main);
+}
+
+.site-brand:hover {
+  color: var(--blue-300);
+}
+
+/* Hamburger button (shown only when JavaScript is running) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.js .nav-toggle {
+  display: inline-flex;
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--text-main);
+  transition:
+    transform 0.3s var(--ease-out),
+    opacity 0.2s ease;
+}
+
+/* Bars morph into an X while the menu is open */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Menu container */
+.site-nav {
+  width: 100%;
+  padding-block: var(--space-xs);
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Links, including the animated underline on hover */
+.site-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  color: var(--text-main);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.site-nav__link::after {
+  content: "";
+  position: absolute;
+  left: var(--space-md);
+  right: var(--space-md);
+  bottom: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--blue-300);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current="true"] {
+  color: var(--blue-300);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link[aria-current="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Contact is styled as the highlighted button */
+.site-nav__link--cta {
+  justify-content: center;
+  margin-top: var(--space-xs);
+  background-color: var(--blue-600);
+  border: 1px solid var(--blue-400);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.site-nav__link--cta::after {
+  display: none;
+}
+
+.site-nav__link--cta:hover {
+  color: var(--text-main);
+  background-color: var(--blue-700);
+  border-color: var(--blue-300);
+}
+
+/* With JavaScript: the menu is off-screen until opened, then slides down */
+.js .site-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  width: auto;
+  padding: var(--space-sm) var(--gutter) var(--space-md);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.35s var(--ease-out),
+    visibility 0s linear 0.35s;
+}
+
+.js .site-nav.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.35s var(--ease-out),
+    visibility 0s;
+}
+
+/* Staggered link entrance; --i is set on each link in the HTML */
+.js .site-nav__link {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s var(--ease-out),
+    color 0.2s ease;
+}
+
+.js .site-nav.is-open .site-nav__link {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * 60ms + 80ms);
+}
+
+/* Desktop and tablet: inline horizontal navigation, no hamburger */
+@media (min-width: 768px) {
+  .nav-toggle,
+  .js .nav-toggle {
+    display: none;
+  }
+
+  .site-nav,
+  .js .site-nav {
+    position: static;
+    width: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .site-nav__link {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: var(--space-xs) 0;
+  }
+
+  .site-nav__link::after {
+    left: 0;
+    right: 0;
+  }
+
+  .site-nav__link--cta {
+    margin-top: 0;
+    min-height: 44px;
+    padding: var(--space-xs) var(--space-md);
+  }
+
+  .js .site-nav__link,
+  .js .site-nav.is-open .site-nav__link {
+    opacity: 1;
+    transform: none;
+    transition: color 0.2s ease;
+    transition-delay: 0ms;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Hero and About (Phase 5)
+   -------------------------------------------------------------------------- */
+[hidden] {
+  display: none !important;
+}
+
+dl,
+dd,
+dt {
+  margin: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn--primary {
+  background-color: var(--blue-600);
+  border-color: var(--blue-400);
+  color: var(--text-main);
+}
+
+.btn--primary:hover {
+  background-color: var(--blue-700);
+  border-color: var(--blue-300);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+.btn--ghost:hover {
+  border-color: var(--blue-300);
+  color: var(--blue-300);
+}
+
+.notice {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: clamp(3rem, 2rem + 6vw, 6rem);
+}
+
+/* Slow ambient glow (opacity and transform only) */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -15%;
+  z-index: -1;
+  width: min(90vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--blue-500) 0%, transparent 65%);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: hero-glow 9s ease-in-out infinite alternate;
+}
+
+@keyframes hero-glow {
+  from {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0.6;
+    transform: translate3d(-24px, 16px, 0) scale(1.06);
+  }
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.hero__text {
+  min-width: 0;
+}
+
+.hero__badge {
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--blue-200);
+  font-size: var(--font-small);
+  font-weight: 500;
+}
+
+.hero__name {
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+}
+
+.hero__role {
+  margin-top: var(--space-sm);
+  color: var(--blue-300);
+  font-size: var(--font-h3);
+  font-weight: 600;
+}
+
+.hero__intro {
+  max-width: 60ch;
+  margin-top: var(--space-sm);
+}
+
+.hero__actions,
+.hero__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.hero__media {
+  justify-self: center;
+  width: min(100%, 240px);
+}
+
+/* Staggered entrance: badge, name, role, intro, buttons. Done in about 1.5s. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero__item {
+  animation: rise-in 0.7s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 0.2s);
+}
+
+/* Photos: image, or a placeholder when the image is missing */
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background-color: var(--bg-secondary);
+}
+
+.photo__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo__placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--blue-300);
+}
+
+.photo__placeholder svg {
+  width: 40%;
+  height: 40%;
+}
+
+/* Reserved space (no layout shift): the hero photo frame keeps its 4:5 shape before the
+   image or placeholder is drawn, and blocks that JavaScript fills in hold a rough height
+   until projects.json arrives. They apply only while JavaScript runs and the block is empty. */
+.hero__media {
+  aspect-ratio: 4 / 5;
+}
+
+.js .hero__role:empty {
+  min-height: 1.5em;
+}
+
+.js .hero__intro:empty {
+  min-height: 4.8em;
+}
+
+.js .hero__socials:empty {
+  min-height: 44px;
+}
+
+.js .about__grid:empty {
+  min-height: 38rem;
+}
+
+.js .skills__groups:empty {
+  min-height: 32rem;
+}
+
+@media (min-width: 768px) {
+  .js .about__grid:empty {
+    min-height: 25rem;
+  }
+}
+
+/* Without JavaScript nothing fills these blocks, so they and the greeting stay out of the way */
+.no-js .hero__badge,
+.no-js .hero__role:empty,
+.no-js .hero__intro:empty,
+.no-js .hero__socials:empty,
+.no-js .skills__groups:empty {
+  display: none;
+}
+
+/* Gentle float on the hero photo (transform only) */
+.hero__photo {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+/* Social icon links */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  color: var(--blue-200);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.social-link:hover {
+  color: var(--text-main);
+  border-color: var(--blue-300);
+  background-color: var(--blue-800);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* About */
+.about__grid {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: start;
+  margin-top: var(--space-lg);
+}
+
+.about__photo {
+  width: min(100%, 240px);
+}
+
+.about__bio {
+  max-width: 65ch;
+  color: var(--text-main);
+}
+
+.about__details {
+  display: grid;
+  margin-top: var(--space-md);
+}
+
+.about__row {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--space-sm);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about__label {
+  color: var(--blue-300);
+  font-size: var(--font-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about__value {
+  color: var(--text-main);
+}
+
+.about__cv {
+  margin-top: var(--space-md);
+}
+
+@media (min-width: 768px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  }
+
+  .about__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .hero__media,
+  .about__photo {
+    width: min(100%, 320px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Skills (Phase 6)
+   -------------------------------------------------------------------------- */
+.skills__group + .skills__group {
+  margin-top: 0;
+}
+
+.skills__groups {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.skills__heading {
+  margin-bottom: var(--space-sm);
+  color: var(--blue-300);
+  font-size: var(--font-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.skills__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-sm);
+}
+
+.skill-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 84px;
+  padding: var(--space-md);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  transition: border-color 0.3s ease;
+}
+
+.skill-card:hover {
+  border-color: var(--border-strong);
+}
+
+/* Border glow on hover. Fades in with opacity only. */
+.skill-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 1px var(--blue-400),
+    0 0 24px -6px var(--blue-500);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.skill-card:hover::after {
+  opacity: 1;
+}
+
+.skill-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.skill-card__name {
+  min-width: 0;
+  color: var(--text-main);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.skill-card__value {
+  flex-shrink: 0;
+  color: var(--blue-200);
+  font-size: var(--font-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.skill-card__bar {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--bg-main);
+}
+
+/* Fills from 0 to --level once, when the card is marked visible (transform only) */
+.skill-card__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--blue-500), var(--blue-300));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.skill-card.is-filled .skill-card__fill {
+  transform: scaleX(var(--level, 0));
+  transition: transform 1s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* --------------------------------------------------------------------------
+   11. Projects (Phase 7)
+   -------------------------------------------------------------------------- */
+.projects__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background-color: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text-main);
+  border-color: var(--blue-300);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background-color: var(--blue-600);
+  border-color: var(--blue-400);
+  color: var(--text-main);
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects__status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+}
+
+.projects__message {
+  margin: 0;
+  color: var(--text-main);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  transition:
+    transform 0.35s var(--ease-out),
+    border-color 0.3s ease,
+    box-shadow 0.35s var(--ease-out),
+    opacity 0.3s ease;
+}
+
+/* Lift with a blue shadow on hover-capable devices */
+@media (hover: hover) {
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue-400);
+    box-shadow: 0 16px 36px -14px var(--blue-600);
+  }
+
+  .project-card:hover .photo__img {
+    transform: scale(1.05);
+  }
+}
+
+/* Tap feedback on touch devices */
+@media (hover: none) {
+  .project-card:active {
+    transform: scale(0.985);
+    border-color: var(--blue-400);
+  }
+}
+
+/* Fade out for filtered cards (opacity and transform). Declared after hover so it wins. */
+.project-card.is-out {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  pointer-events: none;
+}
+
+.project-card__photo {
+  flex-shrink: 0;
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-radius: 0;
+}
+
+.project-card .photo__img {
+  transition: transform 0.6s var(--ease-out);
+}
+
+.project-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding: var(--space-md);
+}
+
+.project-card__category {
+  margin: 0;
+  color: var(--blue-300);
+  font-size: var(--font-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-card__title {
+  color: var(--text-main);
+  font-size: var(--font-h3);
+  overflow-wrap: anywhere;
+}
+
+.project-card__desc {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.project-card__tag {
+  padding: 2px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--blue-200);
+  font-size: var(--font-small);
+}
+
+/* Buttons sit at the bottom of every card in a row */
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+.project-card__links .btn {
+  flex: 1 1 140px;
+}
+
+/* Loading skeletons (static; the shimmer is added in Phase 9) */
+.project-card--skeleton {
+  pointer-events: none;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-main);
+  border-radius: var(--radius-sm);
+}
+
+.skeleton--media {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+.skeleton--line {
+  height: 14px;
+  margin-bottom: var(--space-sm);
+}
+
+.skeleton--line.short {
+  width: 60%;
+}
+
+@media (min-width: 768px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Contact, footer, and back-to-top (Phase 8)
+   -------------------------------------------------------------------------- */
+.contact__grid {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.contact__invite {
+  max-width: 45ch;
+  color: var(--text-main);
+}
+
+.contact__email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue-200);
+  font-size: var(--font-h3);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact__email:hover {
+  color: var(--text-main);
+}
+
+.contact__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.contact__form {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.field__label {
+  color: var(--text-main);
+  font-size: var(--font-small);
+  font-weight: 500;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+}
+
+textarea.field__input {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.field__input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field__error {
+  margin: 0;
+  color: var(--error);
+  font-size: var(--font-small);
+}
+
+.contact__note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-small);
+}
+
+/* Footer */
+.site-footer {
+  padding-block: var(--space-lg);
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.footer__name {
+  margin: 0;
+  color: var(--text-main);
+  font-size: var(--font-h3);
+  font-weight: 700;
+}
+
+.footer__desc {
+  margin: var(--space-xs) 0 var(--space-sm);
+  color: var(--text-muted);
+}
+
+.footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-md);
+}
+
+.footer__links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.footer__links a:hover {
+  color: var(--blue-300);
+}
+
+.footer__copy {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-small);
+}
+
+@media (min-width: 768px) {
+  .contact__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .footer__copy {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Back to top: fades and slides in after scrolling. Hidden buttons are out of the tab order. */
+.back-to-top {
+  position: fixed;
+  right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  bottom: var(--space-md);
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background-color: var(--blue-600);
+  border: 1px solid var(--blue-400);
+  border-radius: 50%;
+  color: var(--text-main);
+  box-shadow: 0 8px 20px -8px var(--blue-600);
+  opacity: 0;
+  transform: translateY(12px);
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s var(--ease-out),
+    background-color 0.2s ease,
+    visibility 0s linear 0.3s;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.back-to-top:hover {
+  background-color: var(--blue-500);
+}
+
+/* --------------------------------------------------------------------------
+   13. Motion and background (Phase 9)
+   Only transform and opacity are animated. Loops are CSS only.
+   -------------------------------------------------------------------------- */
+
+/* Background: a faint grid and two low-contrast glows. CSS only, fixed in place. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--blue-500) 14%, transparent) 0%, transparent 40%),
+    radial-gradient(circle at 90% 70%, color-mix(in srgb, var(--blue-600) 12%, transparent) 0%, transparent 45%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+}
+
+/* Card loading shimmer: a light band that moves across the placeholder */
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--blue-700), transparent);
+  opacity: 0.6;
+  transform: translateX(-100%);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Error state entrance: it rises in each time it appears */
+.projects__status {
+  animation: rise-in 0.5s var(--ease-out) both;
+}
+
+/* Entrance keyframes for the reveal classes */
+@keyframes reveal-from-below {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-distance), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-from-above {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--reveal-distance) * -1), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-from-left {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--reveal-distance) * -1), 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-from-right {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--reveal-distance), 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Below 768px the hero glow stops animating. Nothing else is heavy enough to need changing. */
+@media (max-width: 767px) {
+  .hero::before {
+    animation: none;
+  }
+}

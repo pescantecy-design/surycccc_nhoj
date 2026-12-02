@@ -1,0 +1,84 @@
+{
+  "profile": {
+    "name": "Your Name",
+    "role": "Your Role",
+    "intro": "A short introduction about who you are and what you do.",
+    "bio": "Placeholder: write a few sentences about your background, your interests, and your goals.",
+    "location": "Your City, Country",
+    "education": "Your School or University",
+    "email": "your@email.com",
+    "image": "images/profile.jpg",
+    "cv": ""
+  },
+  "socials": {
+    "github": "https://github.com/username",
+    "linkedin": "https://www.linkedin.com/in/username",
+    "twitter": "",
+    "instagram": "",
+    "facebook": ""
+  },
+  "skills": [
+    {
+      "name": "HTML",
+      "category": "Frontend Development",
+      "level": 90
+    },
+    {
+      "name": "CSS",
+      "category": "Frontend Development",
+      "level": 85
+    },
+    {
+      "name": "JavaScript",
+      "category": "Frontend Development",
+      "level": 80
+    },
+    {
+      "name": "Python",
+      "category": "Programming",
+      "level": 70
+    },
+    {
+      "name": "Git and GitHub",
+      "category": "Tools and Technologies",
+      "level": 75
+    },
+    {
+      "name": "Figma",
+      "category": "Tools and Technologies"
+    },
+    {
+      "name": "Problem Solving",
+      "category": "Other Skills"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Project One",
+      "description": "A short description of what this project does and what you built.",
+      "image": "images/project-1.jpg",
+      "demo": "https://example.com",
+      "github": "https://github.com/username/project-one",
+      "category": "Websites",
+      "tags": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "title": "Project Two",
+      "description": "A short description of this web application and its main features.",
+      "image": "images/project-2.jpg",
+      "demo": "https://example.com",
+      "github": "https://github.com/username/project-two",
+      "category": "Web Applications",
+      "tags": ["Python", "API"]
+    },
+    {
+      "title": "Project Three",
+      "description": "A short description of this interface design and the problem it solves.",
+      "image": "images/project-3.jpg",
+      "demo": "",
+      "github": "",
+      "category": "UI/UX",
+      "tags": ["Figma", "Prototyping"]
+    }
+  ]
+}
