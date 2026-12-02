@@ -1,41 +1,41 @@
 {
   "profile": {
-    "name": "Your Name",
-    "role": "Your Role",
-    "intro": "A short introduction about who you are and what you do.",
-    "bio": "Placeholder: write a few sentences about your background, your interests, and your goals.",
-    "location": "Your City, Country",
-    "education": "Your School or University",
-    "email": "your@email.com",
+    "name": "Cyrus",
+    "role": "Frontend Developer",
+    "intro": "Frontend Developer crafting modern, responsive, and interactive digital experiences. Passionate about clean UI, smooth animations, and turning ideas into reality through code.",
+    "bio": "Frontend Developer | UI Enthusiast | Creative Problem Solver",
+    "location": "Cebu, Philippines",
+    "education": "Madridejos Community College",
+    "email": "pescantecy@email.com",
     "image": "images/profile.jpg",
     "cv": ""
   },
   "socials": {
-    "github": "https://github.com/username",
-    "linkedin": "https://www.linkedin.com/in/username",
+    "github": "https://github.com/pescantecy-design",
+    "linkedin": "",
     "twitter": "",
-    "instagram": "",
-    "facebook": ""
+    "instagram": "https://www.instagram.com/suryccccc_nhoj?bqrl=aXE5Y3Z6d2x1eXVh",
+    "facebook": "https://www.facebook.com/share/1EDrMJyzpg/"
   },
   "skills": [
     {
       "name": "HTML",
       "category": "Frontend Development",
-      "level": 90
+      "level": 70
     },
     {
       "name": "CSS",
       "category": "Frontend Development",
-      "level": 85
+      "level": 65
     },
     {
       "name": "JavaScript",
       "category": "Frontend Development",
-      "level": 80
+      "level": 70
     },
     {
-      "name": "Python",
-      "category": "Programming",
+      "name": "Supabase",
+      "category": "Backend",
       "level": 70
     },
     {
